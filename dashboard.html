@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konekt Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<div class="dashboard">
+
+  <header class="header">
+    <div class="profile">
+      <div class="avatar" id="avatarInitial">AM</div>
+      <div class="greeting">Bem-vindo</div>
+    </div>
+    <div class="profile-icon">
+      <i class="fas fa-sign-out-alt" onclick="logout()" title="Sair"></i>
+    </div>
+  </header>
+
+  <section class="wallet card">
+    <p>Plano: <span id="planDisplay"></span></p>
+  </section>
+
+  <section class="new-order card">
+    <input type="text" id="productInput" placeholder="Produto">
+    <input type="text" id="userNumberInput" placeholder="Seu número">
+    <input type="text" id="clientNumberInput" placeholder="Número do cliente">
+    <input type="text" id="provinceInput" placeholder="Província">
+    <input type="date" id="deliveryDateInput" placeholder="Data de entrega">
+    <button class="btn" onclick="createOrderFromInput()"><i class="fas fa-paper-plane"></i> Enviar</button>
+  </section>
+
+  <section class="orders card">
+    <h3>Encomendas Recentes</h3>
+    <div id="ordersList"></div>
+  </section>
+
+  <section class="card" id="adminPanel" style="display:none;">
+    <h3>Admin: Dar PRO</h3>
+    <select id="userSelect"></select>
+    <button class="btn" onclick="giveProPlan()">Dar PRO 1 mês</button>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

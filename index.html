@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Konekt</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="auth-container">
+  <div class="auth-card">
+
+    <h1>Konekt</h1>
+    <p class="subtitle">Acesso à plataforma</p>
+
+    <div class="tabs">
+      <button id="loginTab" class="active">Login</button>
+      <button id="signupTab">Cadastro</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="loginForm" class="form">
+      <input type="text" id="loginName" placeholder="Nome">
+      <input type="password" id="loginPassword" placeholder="Senha">
+      <button class="btn" onclick="loginUser()">Entrar</button>
+    </div>
+
+    <!-- CADASTRO -->
+    <div id="signupForm" class="form" style="display:none;">
+      <input type="text" id="signupName" placeholder="Nome">
+      <input type="email" id="signupEmail" placeholder="Email">
+      <input type="text" id="signupNumber" placeholder="Número">
+      <input type="password" id="signupPassword" placeholder="Senha">
+      <button class="btn" onclick="registerUser()">Cadastrar</button>
+    </div>
+
+    <p class="footer">© 2026 Konekt Criado por: Ackley Machava (Kleyster)</p>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+const loginTab = document.getElementById('loginTab');
+const signupTab = document.getElementById('signupTab');
+const loginForm = document.getElementById('loginForm');
+const signupForm = document.getElementById('signupForm');
+
+loginTab.onclick = () => {
+  loginTab.classList.add('active');
+  signupTab.classList.remove('active');
+  loginForm.style.display = 'block';
+  signupForm.style.display = 'none';
+};
+
+signupTab.onclick = () => {
+  signupTab.classList.add('active');
+  loginTab.classList.remove('active');
+  signupForm.style.display = 'block';
+  loginForm.style.display = 'none';
+};
+</script>
+</body>
+</html>
